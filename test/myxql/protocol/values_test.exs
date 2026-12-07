@@ -231,6 +231,7 @@ defmodule MyXQL.Protocol.ValueTest do
         assert_roundtrip(c, "my_bit3", <<1::1, 0::1, 1::1>>)
         assert_roundtrip(c, "my_bit3", <<1::1, 0::1, 0::1>>)
         assert_roundtrip(c, "my_bit3", <<0::1, 0::1, 1::1>>)
+        assert_roundtrip(c, "my_bit8", <<6::8>>)
       end
 
       test "MYSQL_TYPE_NEWDECIMAL - SQL DECIMAL", c do
