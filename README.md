@@ -33,12 +33,12 @@ iex> {:ok, pid} = MyXQL.start_link(username: "root")
 iex> MyXQL.query!(pid, "CREATE DATABASE IF NOT EXISTS blog")
 
 iex> {:ok, pid} = MyXQL.start_link(username: "root", database: "blog")
-iex> MyXQL.query!(pid, "CREATE TABLE posts IF NOT EXISTS (id serial primary key, title text)")
+iex> MyXQL.query!(pid, "CREATE TABLE IF NOT EXISTS posts (id serial primary key, title text)")
 
 iex> MyXQL.query!(pid, "INSERT INTO posts (`title`) VALUES ('Post 1')")
-%MyXQL.Result{columns: nil, connection_id: 11204,, last_insert_id: 1, num_rows: 1, num_warnings: 0, rows: nil}
+%MyXQL.Result{columns: nil, connection_id: 11204, last_insert_id: 1, num_rows: 1, num_warnings: 0, rows: nil}
 
-iex> MyXQL.query(pid, "INSERT INTO posts (`title`) VALUES (?), (?)", ["Post 2", "Post 3"])
+iex> MyXQL.query!(pid, "INSERT INTO posts (`title`) VALUES (?), (?)", ["Post 2", "Post 3"])
 %MyXQL.Result{columns: nil, connection_id: 11204, last_insert_id: 2, num_rows: 2, num_warnings: 0, rows: nil}
 
 iex> MyXQL.query(pid, "SELECT * FROM posts")
@@ -64,7 +64,7 @@ defmodule MyApp.Application do
       {MyXQL, username: "root", name: :myxql}
     ]
 
-    Supervisor.start_link(children, opts)
+    Supervisor.start_link(children, strategy: :one_for_one)
   end
 end
 ```
