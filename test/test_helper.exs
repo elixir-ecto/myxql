@@ -112,6 +112,7 @@ defmodule TestHelper do
       my_double DOUBLE,
       my_decimal DECIMAL, /* same as: DECIMAL(10, 0) */
       my_decimal52 DECIMAL(5,2),
+      my_decimal6530 DECIMAL(65,30),
 
       my_unsigned_tinyint TINYINT UNSIGNED,
       my_unsigned_smallint SMALLINT UNSIGNED,
