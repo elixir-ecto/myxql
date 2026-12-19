@@ -433,6 +433,15 @@ defmodule MyXQL.Protocol.ValueTest do
     end
   end
 
+  describe "binary protocol parameters" do
+    test "decimal longer than 255 bytes" do
+      c = connect(%{protocol: :binary})
+
+      assert %MyXQL.Result{rows: [[_, "after"]]} =
+               query!(c, "SELECT CAST(? AS CHAR), ?", [Decimal.new("1e300"), "after"])
+    end
+  end
+
   defp connect(c) do
     sql_mode = Map.get(c, :sql_mode, @default_sql_mode)
 
