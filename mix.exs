@@ -46,7 +46,7 @@ defmodule MyXQL.MixProject do
   defp deps() do
     [
       {:db_connection, "~> 2.4.1 or ~> 2.5", db_connection_opts()},
-      {:decimal, "~> 3.0"},
+      {:decimal, "~> 3.1"},
       {:jason, "~> 1.0", optional: true},
       {:geo, "~> 3.4 or ~> 4.0", optional: true},
       {:table, "~> 0.1.0", optional: true},

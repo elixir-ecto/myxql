@@ -244,6 +244,10 @@ defmodule MyXQL.Protocol.ValueTest do
         assert_roundtrip(c, "my_decimal52", Decimal.new("-999.99"))
         assert_roundtrip(c, "my_decimal52", Decimal.new("999.99"))
         assert_roundtrip(c, "my_unsigned_decimal52", Decimal.new("999.99"))
+
+        coef = String.to_integer(String.duplicate("9", 65))
+        assert_roundtrip(c, "my_decimal6530", Decimal.new(1, coef, -30))
+        assert_roundtrip(c, "my_decimal6530", Decimal.new(-1, coef, -30))
       end
 
       test "MYSQL_TYPE_ENUM", c do
@@ -396,6 +400,16 @@ defmodule MyXQL.Protocol.ValueTest do
           geometries: [%Geo.Point{coordinates: {54.1745659, 15.5398456}}]
         })
       end
+    end
+  end
+
+  describe "binary protocol parameters" do
+    test "decimal with more than 65 digits" do
+      c = connect(%{protocol: :binary})
+      value = Decimal.new(1, 1337 * 10 ** 100, -102)
+
+      assert %MyXQL.Result{rows: [[decimal]]} = query!(c, "SELECT ?", [value])
+      assert Decimal.equal?(decimal, value)
     end
   end
 

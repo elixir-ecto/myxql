@@ -140,7 +140,7 @@ defmodule MyXQL.Protocol.Values do
 
   # Note: MySQL implements `NUMERIC` as `DECIMAL`s
   def decode_text_value(value, :decimal) do
-    {:ok, Decimal.new(value)}
+    {:ok, Decimal.new(value, max_digits: 81)}
   end
 
   def decode_text_value("0000-00-00", :date) do
@@ -483,7 +483,7 @@ defmodule MyXQL.Protocol.Values do
   # in theory it's supposed to be a `string_lenenc` field. However since MySQL decimals
   # maximum precision is 65 digits, the size of the string will always fir on one byte.
   defp decode_decimal(<<n::uint1(), string::string(n), r::bits>>, null_bitmap, t, acc),
-    do: decode_binary_row(r, null_bitmap >>> 1, t, [Decimal.new(string) | acc])
+    do: decode_binary_row(r, null_bitmap >>> 1, t, [Decimal.new(string, max_digits: 81) | acc])
 
   defp decode_date(
          <<4, year::uint2(), month::uint1(), day::uint1(), r::bits>>,
